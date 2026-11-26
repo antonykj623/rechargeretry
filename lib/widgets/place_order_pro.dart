@@ -354,57 +354,64 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
                         String? value =
                         await openDialog(context);
 
-                        if(value.toString().trim().isNotEmpty)
-                          {
-
-
-
-
-                        ApiHelper.showLoaderDialog(context);
-                        Map<String,String> mp=new HashMap();
-                        mp['address_id']=item["id"].toString();
-                        mp['totalprice']=(qty*double.parse(pro.data!.priceSales.toString())).toString();
-                        mp['isWalletUsed']="0";
-                        mp['paid_amount']=(qty*double.parse(pro.data!.priceSales.toString())).toString();
-                        mp['payment_type']="4";
-                        mp['remarks']=value.toString();
-                        mp['wallet_amount_used']="0";
-                        mp["quantity"]=qty.toString();
-                        mp["user_id"]=usr.id.toString();
-                        ApiHelper apiHelper=new ApiHelper();
-                        String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api_web/createComplimentryOrder.php"+"?timestamp="+apiHelper.getRandomnumber(),mp);
-                        Navigator.pop(context);
-                        print(response);
+                        if(value!=null) {
+                          if (value
+                              .toString()
+                              .trim()
+                              .isNotEmpty) {
+                            ApiHelper.showLoaderDialog(context);
+                            Map<String, String> mp = new HashMap();
+                            mp['address_id'] = item["id"].toString();
+                            mp['totalprice'] = (qty *
+                                double.parse(pro.data!.priceSales.toString()))
+                                .toString();
+                            mp['isWalletUsed'] = "0";
+                            mp['paid_amount'] = (qty *
+                                double.parse(pro.data!.priceSales.toString()))
+                                .toString();
+                            mp['payment_type'] = "4";
+                            mp['remarks'] = value.toString();
+                            mp['wallet_amount_used'] = "0";
+                            mp["quantity"] = qty.toString();
+                            mp["user_id"] = usr.id.toString();
+                            ApiHelper apiHelper = new ApiHelper();
+                            String response = await apiHelper.postApiResponse(
+                                "https://mysaving.in/IntegraAccount/ecommerce_api_web/createComplimentryOrder.php" +
+                                    "?timestamp=" + apiHelper.getRandomnumber(),
+                                mp);
+                            Navigator.pop(context);
+                            print(response);
 //String d = jsonDecode(response);
-                        Map<String, dynamic> data=  jsonDecode(response)  ;
-                        if(data['status']==1) {
-                          String idTransaction = data['data'].toString();
-                          String orderid = idTransaction.toString();
+                            Map<String, dynamic> data = jsonDecode(response);
+                            if (data['status'] == 1) {
+                              String idTransaction = data['data'].toString();
+                              String orderid = idTransaction.toString();
 
-                          showOrderDialog(context, true,
-                              "\nORDER ID : " + orderid +
-                                  "\n Your order placed successfully!");
-
-
-                          String urldata = ApiMethodeCredentials
-                              .ecommerce_baseurl + ApiMethodeCredentials
-                              .createInvoiceByUpdateStatus + "?order_id=" +
-                              orderid;
+                              showOrderDialog(context, true,
+                                  "\nORDER ID : " + orderid +
+                                      "\n Your order placed successfully!");
 
 
-                          ApiHelper apiHelper = new ApiHelper();
+                              String urldata = ApiMethodeCredentials
+                                  .ecommerce_baseurl + ApiMethodeCredentials
+                                  .createInvoiceByUpdateStatus + "?order_id=" +
+                                  orderid;
 
-                          String data1 = await apiHelper.getApiResponse(
-                              urldata);
-                        }
 
+                              ApiHelper apiHelper = new ApiHelper();
+
+                              String data1 = await apiHelper.getApiResponse(
+                                  urldata);
+                            }
+                          }
+                          else {
+                            ApiHelper.showAlertDialog(context, "Enter Remarks");
+                          }
                         }
                         else{
 
-                          ApiHelper.showAlertDialog(context, "Enter Remarks");
+                          ApiHelper.showAlertDialog(context,  "Please enter Remarks");
                         }
-
-
 
 
                       },
